@@ -1,3 +1,4 @@
 - [Release Notes](./ReleaseNotes)
-- [Road Map](./RoadMap)
+- [User Guide](./UserGuide)
 - [Improvements](./Improvements)
+- [Road Map](./RoadMap)
