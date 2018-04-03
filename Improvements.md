@@ -5,7 +5,7 @@
 ## Function
 - 增加类名解析器（可用做类名转换，类名黑白名单等）。
 - `SerializerFactory` 增加默认开启序列化黑名单功能。
-- 增加泛化调用能力。
+- 增加泛化序列化能力。
 
 ## Optimization
 - 改进 `SerializerFactory` 里的缓存的锁机制。
