@@ -1,9 +1,8 @@
 # 快速开始
 
-## 序列化与反序列化 
-Alipay Hessian 的序列化和反序列化操作方式和原生 Hessian 是相同的。
+## 引入 Alipay-Hessian
 
-步骤一：在工程的 `pom.xml` 加入如下依赖。
+在工程的 `pom.xml` 加入如下依赖即可。
 
 ```xml
 <dependency>
@@ -13,7 +12,12 @@ Alipay Hessian 的序列化和反序列化操作方式和原生 Hessian 是相�
 </dependency>
 ```
 
-步骤 2：下面演示的是一个序列化和反序列化的过程
+## 序列化与反序列化 
+
+Alipay Hessian 的序列化和反序列化操作方式和原生 Hessian 是相同的。
+
+下面演示的是一个序列化和反序列化的过程，示例参见：[SerializerExample.java](https://github.com/alipay/alipay-hessian/blob/master/src/test/java/com/alipay/hessian/example/SerializerExample.java)
+
 
 ```java
 public static void main(String[] args) throws IOException {
@@ -35,6 +39,7 @@ public static void main(String[] args) throws IOException {
     Hessian2Input hin = new Hessian2Input(bin);
     hin.setSerializerFactory(new SerializerFactory());
     String dst = (String) hin.readObject();
+    hin.close();
     System.out.println(dst);
 }
 ```
@@ -51,7 +56,7 @@ Alipay Hessian 从 v3.3.0 开始会自动加入一个内置黑名单过滤器，
 
 当然你也可以自定义类名过滤器。
 
-示例如下：
+示例参见：[ClassNameResolverExample.java](https://github.com/alipay/alipay-hessian/blob/master/src/test/java/com/alipay/hessian/example/ClassNameResolverExample.java)
 
 ```java
 public static void main(String[] args) throws IOException {
@@ -70,7 +75,7 @@ public static void main(String[] args) throws IOException {
     }
 
     try {
-        // Do deserializer
+        // define custom ClassNameResolver
         ClassNameResolver resolver = new ClassNameResolver();
         resolver.addFilter(new ClassNameFilter() {
             @Override
@@ -104,9 +109,9 @@ public static void main(String[] args) throws IOException {
 
 而泛化序列化是指客户端不再依赖服务端的Class类定义，而是客户端直接通过泛化类，组装出服务端需要的数据结构。服务端接收到的是正常的Hessian序列化后的数据，不感知客户端是否使用泛化序列化。
 
-示例如下:
+示例参见: [TestObj.java](https://github.com/alipay/alipay-hessian/blob/master/src/test/java/com/alipay/hessian/example/TestObj.java)、[GenericExample.java](https://github.com/alipay/alipay-hessian/blob/master/src/test/java/com/alipay/hessian/example/GenericExample.java)
 
-假如我们定义了一个自定义类
+假如我们定义了一个自定义类:
 
 ```java
 public class TestObj {
