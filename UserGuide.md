@@ -1,6 +1,6 @@
 # 快速开始
 
-## 引入 Alipay-Hessian
+## 引入 SOFA-Hessian
 
 在工程的 `pom.xml` 加入如下依赖即可。
 
@@ -14,7 +14,7 @@
 
 ## 序列化与反序列化 
 
-Alipay Hessian 的序列化和反序列化操作方式和原生 Hessian 是相同的。
+SOFA-Hessian 的序列化和反序列化操作方式和原生 Hessian 是相同的。
 
 下面演示的是一个序列化和反序列化的过程，示例参见：[SerializerExample.java](https://github.com/alipay/alipay-hessian/blob/master/src/test/java/com/alipay/hessian/example/SerializerExample.java)
 
@@ -48,11 +48,11 @@ public static void main(String[] args) throws IOException {
 # 进阶指南
 
 ## ClassNameResolver & ClassNameFilter
-Alipay Hessian 内置了一个类名决策机制，通过 `ClassNameResolver` 实现， `ClassNameResolver` 内可以设置一组 `ClassNameFilter`。
+SOFA-Hessian 内置了一个类名决策机制，通过 `ClassNameResolver` 实现， `ClassNameResolver` 内可以设置一组 `ClassNameFilter`。
 
 在序列化和反序列化的时候，会调用 `ClassNameResolver.resolve()` 方法，调用 `ClassNameFilter` 会对类名进行过滤，过滤过程可以对类名进行转换或者抛出异常。
 
-Alipay Hessian 从 v3.3.0 开始会自动加入一个内置黑名单过滤器，该黑名单来自蚂蚁的安全团队。黑名单内的类将无法序列化和反序列化。
+SOFA-Hessian 从 v3.3.0 开始会自动加入一个内置黑名单过滤器，该黑名单来自蚂蚁的安全团队。黑名单内的类将无法序列化和反序列化。
 
 当然你也可以自定义类名过滤器。
 
@@ -160,5 +160,5 @@ public static void main(String[] args) throws IOException {
 
 
 # FAQ
-1. SOFA RPC 里引用的 `Alipay-Hessian` 与业务使用的 `Hessian` 类冲突了怎么办？
+1. SOFA RPC 里引用的 `SOFA-Hessian` 与业务使用的 `Hessian` 类冲突了怎么办？
 > 可以使用 SOFA Boot 类隔离能力，参见 [SOFA Ark](https://github.com/alipay/sofa-ark)
